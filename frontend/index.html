@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tattoo Studio — Wireframe</title>
+  <meta name="description" content="Estudio de tatuaje profesional. Galería, cotizaciones y agenda en línea." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/wireframe.css" />
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR (req 2-4) ═══════════ -->
+  <header id="navbar" class="navbar" role="banner">
+    <div class="container navbar__inner">
+      <a href="#inicio" class="navbar__logo wireframe-block" data-label="LOGO (clic → inicio)">
+        <span class="wf-tag">logo</span>
+      </a>
+
+      <nav class="navbar__links" aria-label="Navegación principal">
+        <a href="#inicio"     class="nav-link wireframe-btn" data-label="Link Inicio">Inicio</a>
+        <a href="#galeria"    class="nav-link wireframe-btn" data-label="Link Galería">Galería</a>
+        <a href="#explorador" class="nav-link wireframe-btn" data-label="Link Explorador corporal">Explorador</a>
+        <a href="#cotizacion" class="nav-link wireframe-btn" data-label="Link Cotizar">Cotizar</a>
+        <a href="#contacto"   class="nav-link wireframe-btn" data-label="Link Contacto">Contacto</a>
+      </nav>
+
+      <div class="navbar__cta">
+        <button class="btn btn--primary wireframe-btn" data-goto="#cotizacion" data-label="CTA Agendar">
+          <span class="wf-tag">BOTÓN — Agendar</span>
+        </button>
+      </div>
+
+      <button class="navbar__hamburger wireframe-btn" id="hamburgerBtn" aria-label="Menú" data-label="Hamburger móvil">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu wireframe-block" id="mobileMenu" data-label="MENÚ MÓVIL (drawer)">
+    <nav>
+      <a href="#inicio"     class="wireframe-btn" data-label="Link móvil">Inicio</a>
+      <a href="#galeria"    class="wireframe-btn" data-label="Link móvil">Galería</a>
+      <a href="#explorador" class="wireframe-btn" data-label="Link móvil">Explorador</a>
+      <a href="#cotizacion" class="wireframe-btn" data-label="Link móvil">Cotizar</a>
+      <a href="#contacto"   class="wireframe-btn" data-label="Link móvil">Contacto</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ═══════════ HERO + CARRUSEL (req 1, 8) ═══════════ -->
+    <section id="inicio" class="section hero" aria-label="Hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <div class="wireframe-block hero__eyebrow" data-label="Eyebrow"><span class="wf-tag">tagline</span></div>
+          <div class="wireframe-block hero__title"   data-label="H1 — Título principal"><span class="wf-tag">H1 título (PNG tipografía artista)</span></div>
+          <div class="wireframe-block hero__subtitle" data-label="Subtítulo"><span class="wf-tag">subtítulo</span></div>
+
+          <div class="hero__actions">
+            <button class="btn btn--primary wireframe-btn" data-goto="#galeria" data-label="CTA Ver galería">
+              <span class="wf-tag">BOTÓN PRIMARIO</span>
+            </button>
+            <button class="btn btn--secondary wireframe-btn" data-goto="#cotizacion" data-label="CTA Cotizar">
+              <span class="wf-tag">BOTÓN SECUNDARIO</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carrusel de imágenes destacadas (req 1, 131) -->
+        <div class="hero__carousel wireframe-block" data-label="CARRUSEL — imágenes destacadas (auto)" id="heroCarousel">
+          <div class="carousel__track">
+            <div class="carousel__slide wireframe-block" data-label="Slide destacado"><span class="wf-tag">slide 1</span></div>
+            <div class="carousel__slide wireframe-block" data-label="Slide destacado"><span class="wf-tag">slide 2</span></div>
+            <div class="carousel__slide wireframe-block" data-label="Slide destacado"><span class="wf-tag">slide 3</span></div>
+          </div>
+          <button class="carousel__btn carousel__btn--prev wireframe-btn" data-label="← carrusel"><span class="wf-tag">←</span></button>
+          <button class="carousel__btn carousel__btn--next wireframe-btn" data-label="carrusel →"><span class="wf-tag">→</span></button>
+          <div class="carousel__dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ BIO DEL ARTISTA (req 8) ═══════════ -->
+    <section id="bio" class="section bio-section" aria-label="Sobre el artista">
+      <div class="container">
+        <div class="bio-layout">
+          <div class="bio__photo wireframe-block" data-label="Foto del artista (PNG)">
+            <span class="wf-tag">foto artista</span>
+          </div>
+          <div class="bio__text">
+            <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">sobre mí</span></div>
+            <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Sobre el artista</span></div>
+            <div class="wireframe-block bio__description" data-label="Bio del artista (editable desde panel)">
+              <span class="wf-tag">bio editable desde panel admin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ EXPLORADOR CORPORAL SVG (req 11-25) ═══════════ -->
+    <section id="explorador" class="section body-explorer" aria-label="Explorador corporal">
+      <div class="container">
+        <div class="section__header">
+          <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">explorador</span></div>
+          <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Explora por zona del cuerpo</span></div>
+          <div class="wireframe-block section__subtitle" data-label="Descripción"><span class="wf-tag">haz clic en una zona para ver trabajos</span></div>
+        </div>
+
+        <div class="body-explorer__layout">
+          <!-- Botón frente/espalda (req 13) -->
+          <div class="body-explorer__controls">
+            <button class="view-toggle view-toggle--active wireframe-btn" data-view="front" data-label="Vista frontal">
+              <span class="wf-tag">FRENTE</span>
+            </button>
+            <button class="view-toggle wireframe-btn" data-view="back" data-label="Vista trasera">
+              <span class="wf-tag">ESPALDA</span>
+            </button>
+          </div>
+
+          <!-- SVG del cuerpo (req 11-12, 14-15, 22) -->
+          <div class="body-svg-wrapper wireframe-block" data-label="SVG CUERPO HUMANO (frente/espalda, zonas clickeables)">
+            <div class="wf-tag body-svg-legend">SVG interactivo — hover: cambia color · clic: filtra galería</div>
+            <!-- El SVG real se inyecta con JS desde assets/svg/ -->
+            <div id="bodySvgContainer" class="body-svg"></div>
+          </div>
+
+          <!-- Leyenda de zonas -->
+          <div class="body-explorer__legend">
+            <div class="wireframe-block legend-item" data-label="Leyenda: zona disponible">
+              <span class="legend-dot legend-dot--available"></span>
+              <span class="wf-tag">zona disponible</span>
+            </div>
+            <div class="wireframe-block legend-item" data-label="Leyenda: zona hover">
+              <span class="legend-dot legend-dot--hover"></span>
+              <span class="wf-tag">al pasar el mouse</span>
+            </div>
+            <div class="wireframe-block legend-item" data-label="Leyenda: zona deshabilitada">
+              <span class="legend-dot legend-dot--disabled"></span>
+              <span class="wf-tag">no disponible (req 23-24)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ GALERÍA (req 26-45) ═══════════ -->
+    <section id="galeria" class="section gallery" aria-label="Galería">
+      <div class="container">
+        <div class="section__header">
+          <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">galería</span></div>
+          <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Galería de trabajos</span></div>
+
+          <!-- Banner de filtro activo (req 18) -->
+          <div class="gallery__filter-banner wireframe-block" id="filterBanner" data-label="Banner de filtro activo (ej. 'Trabajos en Brazo')" hidden>
+            <span class="wf-tag" id="filterBannerText">Filtro activo</span>
+            <button class="btn btn--ghost wireframe-btn" id="clearFilterBtn" data-label="Botón quitar filtro (req 19)">
+              <span class="wf-tag">✕ Quitar filtro</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filtros múltiples (req 31-34) -->
+        <div class="gallery__filters wireframe-block" data-label="FILTROS (estilo, tamaño, zona, orden)">
+          <select class="filter-select wireframe-btn" id="filterStyle" data-label="Filtro Estilo">
+            <option value="">Todos los estilos</option>
+            <option value="blackwork">Blackwork</option>
+            <option value="realismo">Realismo</option>
+            <option value="geometrico">Geométrico</option>
+            <option value="tradicional">Tradicional</option>
+            <option value="acuarela">Acuarela</option>
+            <option value="fineline">Fine Line</option>
+            <option value="neotradicional">Neotradicional</option>
+            <option value="japones">Japonés</option>
+          </select>
+          <select class="filter-select wireframe-btn" id="filterSize" data-label="Filtro Tamaño">
+            <option value="">Todos los tamaños</option>
+            <option value="pequeño">Pequeño</option>
+            <option value="mediano">Mediano</option>
+            <option value="grande">Grande</option>
+            <option value="extra">Extra</option>
+          </select>
+          <select class="filter-select wireframe-btn" id="filterZone" data-label="Filtro Zona">
+            <option value="">Todas las zonas</option>
+            <option value="brazo">Brazo</option>
+            <option value="antebrazo">Antebrazo</option>
+            <option value="hombro">Hombro</option>
+            <option value="espalda">Espalda</option>
+            <option value="pecho">Pecho</option>
+            <option value="costillas">Costillas</option>
+            <option value="abdomen">Abdomen</option>
+            <option value="pierna">Pierna</option>
+            <option value="muslo">Muslo</option>
+            <option value="pantorrilla">Pantorrilla</option>
+            <option value="pie">Pie</option>
+            <option value="mano">Mano</option>
+            <option value="cuello">Cuello</option>
+            <option value="cabeza">Cabeza</option>
+            <option value="cara">Cara</option>
+          </select>
+          <select class="filter-select wireframe-btn" id="filterSort" data-label="Orden (recientes / más vistos — req 38-39)">
+            <option value="recent">Más recientes</option>
+            <option value="popular">Más vistos</option>
+          </select>
+        </div>
+
+        <!-- Loader (req 25, 42) -->
+        <div class="gallery__loader wireframe-block" id="galleryLoader" data-label="Loader galería (req 25, 42)" hidden>
+          <span class="wf-tag">cargando...</span>
+        </div>
+
+        <!-- Grid de imágenes (req 26, 27) -->
+        <div class="gallery__grid" id="galleryGrid" role="list"></div>
+
+        <!-- Sin resultados (req 35) -->
+        <div class="gallery__empty wireframe-block" id="galleryEmpty" data-label="Mensaje sin resultados (req 35)" hidden>
+          <span class="wf-tag">No hay tatuajes que coincidan con los filtros.</span>
+        </div>
+
+        <!-- Botón ver más (req 36) -->
+        <div class="gallery__load-more">
+          <button class="btn btn--secondary wireframe-btn" id="loadMoreBtn" data-label="Botón Ver más (20 a la vez)">
+            <span class="wf-tag">BOTÓN — Ver más</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIGHTBOX (req 28, 29, 30, 37, 43-45) -->
+      <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+        <button class="lightbox__close wireframe-btn" id="lightboxClose" aria-label="Cerrar" data-label="✕ cerrar (Esc)">
+          <span class="wf-tag">✕</span>
+        </button>
+        <button class="lightbox__prev wireframe-btn" id="lightboxPrev" aria-label="Anterior" data-label="← anterior (swipe)">
+          <span class="wf-tag">←</span>
+        </button>
+        <div class="lightbox__content">
+          <div class="lightbox__image wireframe-block" data-label="Imagen ampliada" id="lightboxImage">
+            <span class="wf-tag">imagen ampliada</span>
+          </div>
+          <div class="lightbox__info wireframe-block" data-label="Info tatuaje (tamaño, estilo, zona — req 29)" id="lightboxInfo">
+            <span class="wf-tag">estilo · tamaño · zona</span>
+          </div>
+          <div class="lightbox__actions">
+            <button class="btn btn--primary wireframe-btn" id="wantSameBtn" data-label="Botón 'Quiero uno como este' (req 30, 40)">
+              <span class="wf-tag">Quiero uno como este</span>
+            </button>
+            <button class="btn btn--secondary wireframe-btn" id="shareWaBtn" data-label="Compartir por WhatsApp (req 37)">
+              <span class="wf-tag">Compartir WhatsApp</span>
+            </button>
+          </div>
+        </div>
+        <button class="lightbox__next wireframe-btn" id="lightboxNext" aria-label="Siguiente" data-label="siguiente → (swipe)">
+          <span class="wf-tag">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════ COTIZADOR (req 46-75) ═══════════ -->
+    <section id="cotizacion" class="section quote" aria-label="Cotizador">
+      <div class="container">
+        <div class="section__header">
+          <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">cotizar</span></div>
+          <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Cotiza tu tatuaje</span></div>
+          <div class="wireframe-block section__subtitle" data-label="Descripción">
+            <span class="wf-tag">llena los datos y verás el precio aproximado al instante</span>
+          </div>
+        </div>
+
+        <div class="quote__layout">
+          <!-- FORMULARIO -->
+          <form class="quote-form wireframe-block" id="quoteForm" data-label="FORMULARIO COTIZADOR" novalidate>
+
+            <!-- Datos de contacto (req 47-51) -->
+            <fieldset class="form-step wireframe-block" data-label="Paso: Datos de contacto">
+              <legend class="wf-tag">Datos de contacto</legend>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Nombre"><span class="wf-tag">Nombre completo *</span></label>
+                <input type="text" name="client_name" class="input-field wireframe-block" data-label="INPUT nombre (req 47)" placeholder="Tu nombre" required />
+                <span class="form-error" data-for="client_name"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Email"><span class="wf-tag">Email *</span></label>
+                <input type="email" name="client_email" class="input-field wireframe-block" data-label="INPUT email (req 48, 50)" placeholder="tu@email.com" required />
+                <span class="form-error" data-for="client_email"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: WhatsApp"><span class="wf-tag">WhatsApp *</span></label>
+                <input type="tel" name="client_phone" class="input-field wireframe-block" data-label="INPUT teléfono (req 49, 51)" placeholder="10 dígitos" required inputmode="tel" />
+                <span class="form-error" data-for="client_phone"></span>
+              </div>
+            </fieldset>
+
+            <!-- Detalles del tatuaje (req 52-54) -->
+            <fieldset class="form-step wireframe-block" data-label="Paso: Detalles del tatuaje">
+              <legend class="wf-tag">Sobre tu tatuaje</legend>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Estilo"><span class="wf-tag">Estilo *</span></label>
+                <select name="style" class="input-field wireframe-block" data-label="SELECT estilo (req 52)" required>
+                  <option value="">Elige un estilo...</option>
+                  <option value="blackwork">Blackwork</option>
+                  <option value="realismo">Realismo</option>
+                  <option value="geometrico">Geométrico</option>
+                  <option value="tradicional">Tradicional</option>
+                  <option value="acuarela">Acuarela</option>
+                  <option value="fineline">Fine Line</option>
+                  <option value="neotradicional">Neotradicional</option>
+                  <option value="japones">Japonés</option>
+                </select>
+                <span class="form-error" data-for="style"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Tamaño"><span class="wf-tag">Tamaño *</span></label>
+                <select name="size" class="input-field wireframe-block" data-label="SELECT tamaño (req 53)" required>
+                  <option value="">Elige un tamaño...</option>
+                  <option value="pequeño">Pequeño (&lt; 5 cm)</option>
+                  <option value="mediano">Mediano (5 – 15 cm)</option>
+                  <option value="grande">Grande (15 – 30 cm)</option>
+                  <option value="extra">Extra / manga completa</option>
+                </select>
+                <span class="form-error" data-for="size"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Zona"><span class="wf-tag">Zona del cuerpo *</span></label>
+                <select name="body_zone" class="input-field wireframe-block" data-label="SELECT zona (req 54) (se auto-llena desde SVG — req 21)" required>
+                  <option value="">Elige una zona...</option>
+                  <option value="brazo">Brazo</option>
+                  <option value="antebrazo">Antebrazo</option>
+                  <option value="hombro">Hombro</option>
+                  <option value="espalda">Espalda</option>
+                  <option value="pecho">Pecho</option>
+                  <option value="costillas">Costillas</option>
+                  <option value="abdomen">Abdomen</option>
+                  <option value="pierna">Pierna</option>
+                  <option value="muslo">Muslo</option>
+                  <option value="pantorrilla">Pantorrilla</option>
+                  <option value="pie">Pie</option>
+                  <option value="mano">Mano</option>
+                  <option value="cuello">Cuello</option>
+                  <option value="cabeza">Cabeza</option>
+                  <option value="cara">Cara</option>
+                </select>
+                <span class="form-error" data-for="body_zone"></span>
+              </div>
+
+              <div class="form-group form-row">
+                <label class="checkbox-label wireframe-block" data-label="Checkbox color">
+                  <input type="checkbox" name="is_color" />
+                  <span class="wf-tag">A color (recargo)</span>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Origen diseño"><span class="wf-tag">¿Quién hace el diseño?</span></label>
+                <div class="radio-row">
+                  <label class="radio-label wireframe-block" data-label="Radio: diseño del artista">
+                    <input type="radio" name="design_source" value="artist" checked />
+                    <span class="wf-tag">diseña el artista</span>
+                  </label>
+                  <label class="radio-label wireframe-block" data-label="Radio: diseño propio">
+                    <input type="radio" name="design_source" value="own" />
+                    <span class="wf-tag">yo traigo mi diseño</span>
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Idea + referencias (req 55-61) -->
+            <fieldset class="form-step wireframe-block" data-label="Paso: Tu idea">
+              <legend class="wf-tag">Tu idea</legend>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Descripción"><span class="wf-tag">Cuéntanos tu idea (opcional, máx 500)</span></label>
+                <textarea name="description" class="input-field input-field--textarea wireframe-block"
+                          data-label="TEXTAREA descripción (req 55, 56, 63) — 500 chars"
+                          maxlength="500"
+                          placeholder="Describe tu idea..."></textarea>
+                <div class="char-counter wireframe-block" data-label="Contador 0/500">
+                  <span class="wf-tag"><span id="charCount">0</span>/500</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label wireframe-block" data-label="Label: Referencias"><span class="wf-tag">Imágenes de referencia (opcional, máx 3, JPG/PNG, ≤5MB c/u)</span></label>
+                <div class="upload-area wireframe-block" id="uploadArea"
+                     data-label="ZONA drag & drop (req 57-59, 63)">
+                  <span class="wf-tag">arrastra imágenes o haz clic</span>
+                  <button type="button" class="btn btn--ghost wireframe-btn" id="selectFilesBtn" data-label="Botón seleccionar archivos">
+                    <span class="wf-tag">SELECCIONAR ARCHIVOS</span>
+                  </button>
+                  <input type="file" id="referenceFiles" accept="image/jpeg,image/png" multiple hidden />
+                </div>
+
+                <!-- Previews (req 60, 61) -->
+                <div class="upload-previews" id="uploadPreviews"></div>
+              </div>
+            </fieldset>
+
+            <!-- Botón ver precio y agendar (req 65) -->
+            <div class="form-actions">
+              <button type="button" class="btn btn--primary btn--large wireframe-btn" id="showPriceBtn" data-label="Botón ver precio y agendar (req 65)">
+                <span class="wf-tag">VER PRECIO Y AGENDAR</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- PANEL DE RESUMEN (req 69-71) -->
+          <aside class="quote__summary wireframe-block" id="quoteSummary" data-label="PANEL Resumen + precio en vivo">
+            <div class="wireframe-block summary__title" data-label="Título"><span class="wf-tag">Resumen</span></div>
+
+            <div class="summary-row wireframe-block" data-label="Resumen: estilo">
+              <span class="wf-tag">estilo: <span id="sumStyle">—</span></span>
+            </div>
+            <div class="summary-row wireframe-block" data-label="Resumen: tamaño">
+              <span class="wf-tag">tamaño: <span id="sumSize">—</span></span>
+            </div>
+            <div class="summary-row wireframe-block" data-label="Resumen: zona">
+              <span class="wf-tag">zona: <span id="sumZone">—</span></span>
+            </div>
+            <div class="summary-row wireframe-block" data-label="Resumen: color">
+              <span class="wf-tag">color: <span id="sumColor">B&amp;N</span></span>
+            </div>
+
+            <!-- Precio en vivo (req 69, 71) -->
+            <div class="summary__price wireframe-block" data-label="PRECIO ESTIMADO rango (req 69)">
+              <span class="wf-tag" id="priceRange">Completa el formulario</span>
+            </div>
+
+            <!-- Disclaimer (req 70, 75) -->
+            <div class="summary__disclaimer wireframe-block" data-label="Disclaimer aproximado (req 70)">
+              <span class="wf-tag" id="priceDisclaimer">Precio aproximado</span>
+            </div>
+
+            <!-- Aviso multi-sesión (req 75) -->
+            <div class="summary__multi wireframe-block" data-label="Aviso multi-sesión (req 75)" id="multiSessionNotice" hidden>
+              <span class="wf-tag">⚠ Este precio es por UNA sola sesión</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ CALENDARIO INTELIGENTE (req 76-95) ═══════════ -->
+    <section id="calendario" class="section calendar" aria-label="Calendario" hidden>
+      <div class="container">
+        <div class="section__header">
+          <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">agenda</span></div>
+          <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Elige tu fecha</span></div>
+          <div class="wireframe-block section__subtitle" data-label="Descripción">
+            <span class="wf-tag">elige un día verde o amarillo</span>
+          </div>
+        </div>
+
+        <!-- Leyenda de colores -->
+        <div class="calendar__legend">
+          <div class="legend-item wireframe-block" data-label="Disponible">
+            <span class="legend-dot legend-dot--green"></span>
+            <span class="wf-tag">Disponible</span>
+          </div>
+          <div class="legend-item wireframe-block" data-label="Apenas cabe">
+            <span class="legend-dot legend-dot--yellow"></span>
+            <span class="wf-tag">Apenas cabe</span>
+          </div>
+          <div class="legend-item wireframe-block" data-label="Sin espacio">
+            <span class="legend-dot legend-dot--red"></span>
+            <span class="wf-tag">Sin espacio</span>
+          </div>
+          <div class="legend-item wireframe-block" data-label="Descanso / bloqueado">
+            <span class="legend-dot legend-dot--gray"></span>
+            <span class="wf-tag">Descanso / bloqueado</span>
+          </div>
+        </div>
+
+        <!-- Navegación mes (req 83) -->
+        <div class="calendar__nav">
+          <button class="btn btn--secondary wireframe-btn" id="calPrev" data-label="Mes anterior">
+            <span class="wf-tag">← mes anterior</span>
+          </button>
+          <div class="calendar__month-label wireframe-block" data-label="Mes/Año actual">
+            <span class="wf-tag" id="calMonthLabel">Mes año</span>
+          </div>
+          <button class="btn btn--secondary wireframe-btn" id="calNext" data-label="Mes siguiente">
+            <span class="wf-tag">mes siguiente →</span>
+          </button>
+        </div>
+
+        <!-- Grid del calendario -->
+        <div class="calendar__grid wireframe-block" data-label="GRID calendario (42 celdas)" id="calendarGrid"></div>
+
+        <!-- Selección de turno (req 86-87) -->
+        <div class="calendar__slots wireframe-block" id="slotPicker" data-label="Selector de turno (req 86-87)" hidden>
+          <div class="wf-tag">Elige el turno:</div>
+          <div class="slot-buttons">
+            <button type="button" class="btn btn--secondary wireframe-btn" data-slot="morning" data-label="Turno mañana">
+              <span class="wf-tag">MAÑANA</span>
+            </button>
+            <button type="button" class="btn btn--secondary wireframe-btn" data-slot="afternoon" data-label="Turno tarde">
+              <span class="wf-tag">TARDE</span>
+            </button>
+          </div>
+          <div class="wf-tag" id="fulldayNotice" hidden>Este tatuaje ocupará el día completo</div>
+        </div>
+
+        <!-- Botón enviar (req 88) -->
+        <div class="form-actions">
+          <button type="button" class="btn btn--primary btn--large wireframe-btn" id="submitQuoteBtn" data-label="Botón enviar solicitud final (req 88)">
+            <span class="wf-tag">ENVIAR SOLICITUD</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ PIE / CONTACTO (req 6, 9, 10) ═══════════ -->
+    <section id="contacto" class="section contact" aria-label="Contacto">
+      <div class="container">
+        <div class="section__header">
+          <div class="wireframe-block section__label" data-label="Label"><span class="wf-tag">contacto</span></div>
+          <div class="wireframe-block section__title" data-label="H2"><span class="wf-tag">H2 — Visítanos</span></div>
+        </div>
+
+        <div class="contact__layout">
+          <div class="contact__info">
+            <div class="contact-item wireframe-block" data-label="Dirección (req 9)"><span class="wf-tag">📍 Dirección del estudio</span></div>
+            <div class="contact-item wireframe-block" data-label="Horarios (req 10)"><span class="wf-tag">🕐 Horarios de atención</span></div>
+            <div class="contact-item wireframe-block" data-label="Teléfono"><span class="wf-tag">📞 Teléfono / WhatsApp</span></div>
+            <div class="contact-item wireframe-block" data-label="Email"><span class="wf-tag">✉ Email</span></div>
+          </div>
+          <div class="contact__map wireframe-block" data-label="MAPA Google Maps embed"><span class="wf-tag">mapa</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════ FOOTER (req 6, 9, 10) ═══════════ -->
+  <footer class="footer wireframe-block" data-label="FOOTER">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="wireframe-block footer__logo" data-label="Logo footer"><span class="wf-tag">logo</span></div>
+        <div class="wireframe-block footer__tagline" data-label="Tagline"><span class="wf-tag">tagline</span></div>
+      </div>
+      <div class="footer__col">
+        <div class="wireframe-block footer__nav-title" data-label="Título nav"><span class="wf-tag">navegar</span></div>
+        <a href="#galeria"    class="footer__link wireframe-btn" data-label="Link galería">Galería</a>
+        <a href="#explorador" class="footer__link wireframe-btn" data-label="Link explorador">Explorador</a>
+        <a href="#cotizacion" class="footer__link wireframe-btn" data-label="Link cotizar">Cotizar</a>
+        <a href="#contacto"   class="footer__link wireframe-btn" data-label="Link contacto">Contacto</a>
+      </div>
+      <div class="footer__col">
+        <div class="wireframe-block footer__nav-title" data-label="Título info"><span class="wf-tag">info</span></div>
+        <div class="wireframe-block footer__text" data-label="Dirección"><span class="wf-tag">dirección (req 9)</span></div>
+        <div class="wireframe-block footer__text" data-label="Horarios"><span class="wf-tag">horarios (req 10)</span></div>
+      </div>
+      <div class="footer__col">
+        <div class="wireframe-block footer__nav-title" data-label="Título redes"><span class="wf-tag">síguenos</span></div>
+        <div class="footer__socials">
+          <button class="social-btn wireframe-btn" data-label="Instagram (req 6)"><span class="wf-tag">IG</span></button>
+          <button class="social-btn wireframe-btn" data-label="Facebook (req 6)"><span class="wf-tag">FB</span></button>
+          <button class="social-btn wireframe-btn" data-label="TikTok (req 6)"><span class="wf-tag">TK</span></button>
+          <button class="social-btn wireframe-btn" data-label="WhatsApp (req 6)"><span class="wf-tag">WA</span></button>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <div class="wireframe-block footer__copyright" data-label="Copyright"><span class="wf-tag">© Tattoo Studio 2026</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ FAB COTIZAR FLOTANTE (req 7) ═══════════ -->
+  <button class="cotizar-fab wireframe-btn" id="cotizarFab" data-goto="#cotizacion" data-label="FAB Cotizar (fijo inferior — req 7)">
+    <span class="wf-tag">COTIZAR</span>
+  </button>
+
+  <!-- ═══════════ MODAL CONFIRMACIÓN (req 89, 95) ═══════════ -->
+  <div class="modal" id="confirmModal" role="dialog" aria-modal="true" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__box wireframe-block" data-label="MODAL éxito (req 89, 95)">
+      <div class="wireframe-block modal__icon" data-label="Icono check"><span class="wf-tag">✓</span></div>
+      <div class="wireframe-block modal__title" data-label="Título"><span class="wf-tag">¡Solicitud recibida!</span></div>
+      <div class="wireframe-block modal__ticket" data-label="Número de ticket"><span class="wf-tag">Ticket: <span id="ticketNumber">—</span></span></div>
+      <div class="wireframe-block modal__body" data-label="Mensaje de confirmación">
+        <span class="wf-tag">El artista revisará tu solicitud y te confirmará pronto por correo y WhatsApp.</span>
+      </div>
+      <button class="btn btn--primary wireframe-btn" id="modalCloseBtn" data-label="Cerrar modal">
+        <span class="wf-tag">CERRAR</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts modulares -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Tattoo Studio</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/wireframe.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ═══════════ LOGIN (req 96-98) ═══════════ -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box wireframe-block" data-label="PANTALLA LOGIN (req 96)">
+      <div class="wireframe-block login__title" data-label="Título"><span class="wf-tag">Panel Administrador</span></div>
+      <form class="login__form" id="loginForm">
+        <div class="form-group">
+          <label class="form-label wireframe-block" data-label="Label email"><span class="wf-tag">Email</span></label>
+          <input type="email" name="email" class="input-field wireframe-block" data-label="INPUT email" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label wireframe-block" data-label="Label password"><span class="wf-tag">Contraseña</span></label>
+          <input type="password" name="password" class="input-field wireframe-block" data-label="INPUT password" required />
+        </div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn btn--primary btn--large wireframe-btn" data-label="Botón entrar">
+          <span class="wf-tag">ENTRAR</span>
+        </button>
+        <button type="button" class="btn btn--ghost wireframe-btn" id="forgotBtn" data-label="Olvidé mi contraseña (req 105)">
+          <span class="wf-tag">¿Olvidaste tu contraseña?</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════ PANEL ADMIN (req 99-140) ═══════════ -->
+  <div class="admin-layout" id="adminLayout" hidden>
+
+    <!-- SIDEBAR (req 102) -->
+    <aside class="admin-sidebar wireframe-block" data-label="SIDEBAR">
+      <div class="wireframe-block sidebar__logo" data-label="Logo admin"><span class="wf-tag">🖤 Admin</span></div>
+      <nav class="sidebar__nav">
+        <button class="sidebar__link wireframe-btn active" data-view="dashboard" data-label="Dashboard">
+          <span class="wf-tag">📊 Dashboard</span>
+        </button>
+        <button class="sidebar__link wireframe-btn" data-view="appointments" data-label="Citas (req 106)">
+          <span class="wf-tag">📅 Citas</span>
+        </button>
+        <button class="sidebar__link wireframe-btn" data-view="calendar" data-label="Calendario admin (req 119)">
+          <span class="wf-tag">🗓 Calendario</span>
+        </button>
+        <button class="sidebar__link wireframe-btn" data-view="gallery" data-label="Galería (req 126)">
+          <span class="wf-tag">🖼 Galería</span>
+        </button>
+        <button class="sidebar__link wireframe-btn" data-view="users" data-label="Usuarios (req 136)">
+          <span class="wf-tag">👥 Usuarios</span>
+        </button>
+        <button class="sidebar__link wireframe-btn" data-view="settings" data-label="Configuración (req 138-140)">
+          <span class="wf-tag">⚙ Configuración</span>
+        </button>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="wireframe-block user-chip" data-label="Usuario actual"><span class="wf-tag" id="currentUser">Admin</span></div>
+        <button class="btn btn--ghost wireframe-btn" id="logoutBtn" data-label="Cerrar sesión (req 103)">
+          <span class="wf-tag">Salir</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="admin-main">
+
+      <!-- Dashboard (req 99-101) -->
+      <section class="admin-view" id="view-dashboard">
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Dashboard</span></div>
+        <div class="kpi-grid">
+          <div class="kpi-card wireframe-block" data-label="KPI: Pendientes (req 99)">
+            <div class="wf-tag">PENDIENTES</div>
+            <div class="kpi-value" id="kpiPending">—</div>
+          </div>
+          <div class="kpi-card wireframe-block" data-label="KPI: Citas hoy (req 100)">
+            <div class="wf-tag">HOY</div>
+            <div class="kpi-value" id="kpiToday">—</div>
+          </div>
+          <div class="kpi-card wireframe-block" data-label="KPI: Ingresos mes (req 101)">
+            <div class="wf-tag">INGRESOS MES</div>
+            <div class="kpi-value" id="kpiRevenue">—</div>
+          </div>
+        </div>
+
+        <div class="wireframe-block admin-view__subtitle" data-label="Subtítulo"><span class="wf-tag">Citas de hoy</span></div>
+        <div class="wireframe-block today-list" data-label="Lista rápida hoy" id="todayList">
+          <span class="wf-tag">sin citas hoy</span>
+        </div>
+      </section>
+
+      <!-- Appointments (req 106-118, 124) -->
+      <section class="admin-view" id="view-appointments" hidden>
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Citas</span></div>
+
+        <div class="filter-bar wireframe-block" data-label="Filtros citas (req 107, 124)">
+          <select id="statusFilter" class="filter-select wireframe-btn" data-label="Filtro estado">
+            <option value="">Todas</option>
+            <option value="pending">Pendientes</option>
+            <option value="approved">Aprobadas</option>
+            <option value="confirmed">Confirmadas</option>
+            <option value="completed">Terminadas</option>
+            <option value="rejected">Rechazadas</option>
+            <option value="cancelled">Canceladas</option>
+          </select>
+          <input type="text" id="searchInput" class="input-field wireframe-block" data-label="Buscar por nombre (req 124)" placeholder="Buscar cliente..." />
+          <button class="btn btn--secondary wireframe-btn" id="exportBtn" data-label="Exportar Excel (req 125)">
+            <span class="wf-tag">📥 Excel</span>
+          </button>
+        </div>
+
+        <div class="wireframe-block appointments-table" data-label="TABLA citas" id="appointmentsTable">
+          <span class="wf-tag">tabla de citas (carga dinámica)</span>
+        </div>
+      </section>
+
+      <!-- Calendar admin (req 119-123) -->
+      <section class="admin-view" id="view-calendar" hidden>
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Calendario completo</span></div>
+        <div class="wireframe-block" data-label="GRID calendario admin con puntos por día" id="adminCalendarGrid">
+          <span class="wf-tag">calendario con puntos gastados/libres (req 120)</span>
+        </div>
+        <div class="calendar-actions">
+          <button class="btn btn--secondary wireframe-btn" id="blockDayBtn" data-label="Bloquear día (req 121)">
+            <span class="wf-tag">🚫 Bloquear día</span>
+          </button>
+          <button class="btn btn--primary wireframe-btn" id="manualBookBtn" data-label="Cita manual (req 122)">
+            <span class="wf-tag">+ Cita manual</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Gallery admin (req 126-133) -->
+      <section class="admin-view" id="view-gallery" hidden>
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Galería</span></div>
+        <div class="gallery-admin-actions">
+          <button class="btn btn--primary wireframe-btn" id="uploadGalleryBtn" data-label="Subir imágenes (req 126-128)">
+            <span class="wf-tag">📤 Subir imágenes</span>
+          </button>
+        </div>
+        <div class="wireframe-block gallery-admin-grid" data-label="GRID admin galería" id="adminGalleryGrid">
+          <span class="wf-tag">galería editable (req 129-131)</span>
+        </div>
+      </section>
+
+      <!-- Users (req 136-137) -->
+      <section class="admin-view" id="view-users" hidden>
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Usuarios</span></div>
+        <div class="gallery-admin-actions">
+          <button class="btn btn--primary wireframe-btn" id="newUserBtn" data-label="Nuevo usuario (req 136)">
+            <span class="wf-tag">+ Nuevo usuario</span>
+          </button>
+        </div>
+        <div class="wireframe-block" data-label="Lista de usuarios" id="usersList">
+          <span class="wf-tag">lista de usuarios</span>
+        </div>
+      </section>
+
+      <!-- Settings (req 74, 134-140) -->
+      <section class="admin-view" id="view-settings" hidden>
+        <div class="wireframe-block admin-view__title" data-label="Título vista"><span class="wf-tag">H2 — Configuración</span></div>
+        <form class="settings-form" id="settingsForm">
+
+          <fieldset class="wireframe-block" data-label="Bio editable (req 134)">
+            <legend class="wf-tag">Biografía del artista</legend>
+            <textarea name="bio" class="input-field input-field--textarea wireframe-block" data-label="Textarea bio" rows="5"></textarea>
+          </fieldset>
+
+          <fieldset class="wireframe-block" data-label="Redes sociales (req 135)">
+            <legend class="wf-tag">Redes sociales</legend>
+            <input type="url" name="instagram_url" class="input-field wireframe-block" data-label="Instagram URL" placeholder="Instagram" />
+            <input type="url" name="facebook_url"  class="input-field wireframe-block" data-label="Facebook URL"  placeholder="Facebook" />
+            <input type="url" name="tiktok_url"    class="input-field wireframe-block" data-label="TikTok URL"    placeholder="TikTok" />
+            <input type="tel" name="whatsapp_number" class="input-field wireframe-block" data-label="WhatsApp" placeholder="WhatsApp" />
+          </fieldset>
+
+          <fieldset class="wireframe-block" data-label="Precios por tamaño (req 74, 139)">
+            <legend class="wf-tag">Precios por tamaño (MXN)</legend>
+            <div class="price-grid">
+              <label class="wireframe-block" data-label="Pequeño">
+                <span class="wf-tag">Pequeño</span>
+                <input type="number" data-size="pequeño" class="input-field" />
+              </label>
+              <label class="wireframe-block" data-label="Mediano">
+                <span class="wf-tag">Mediano</span>
+                <input type="number" data-size="mediano" class="input-field" />
+              </label>
+              <label class="wireframe-block" data-label="Grande">
+                <span class="wf-tag">Grande</span>
+                <input type="number" data-size="grande" class="input-field" />
+              </label>
+              <label class="wireframe-block" data-label="Extra">
+                <span class="wf-tag">Extra</span>
+                <input type="number" data-size="extra" class="input-field" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="wireframe-block" data-label="Puntos de energía (req 138)">
+            <legend class="wf-tag">Energía diaria</legend>
+            <input type="number" name="daily_energy_points" class="input-field wireframe-block" data-label="Puntos por día" />
+          </fieldset>
+
+          <fieldset class="wireframe-block" data-label="Anticipos (req 140)">
+            <legend class="wf-tag">Anticipos</legend>
+            <label class="checkbox-label wireframe-block" data-label="Toggle anticipo obligatorio">
+              <input type="checkbox" name="require_deposit" />
+              <span class="wf-tag">Solicitar anticipo obligatorio</span>
+            </label>
+            <input type="number" name="deposit_percent" class="input-field wireframe-block" data-label="% anticipo" placeholder="% anticipo" min="0" max="100" />
+          </fieldset>
+
+          <button type="submit" class="btn btn--primary btn--large wireframe-btn" data-label="Guardar cambios">
+            <span class="wf-tag">GUARDAR</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

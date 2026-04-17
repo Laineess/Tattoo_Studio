@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# DB
+*.sqlite
+*.db
+
+# Uploads (mantén la estructura pero no los archivos)
+backend/uploads/gallery/*
+backend/uploads/references/*
+backend/uploads/thumbnails/*
+!backend/uploads/gallery/.gitkeep
+!backend/uploads/references/.gitkeep
+!backend/uploads/thumbnails/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Node (por si se añade build tool)
+node_modules/
+dist/
+build/
+
+# Logs
+*.log
+logs/
